@@ -17,7 +17,7 @@ interface PreviewCodeBlockProps {
   isPublicView?: boolean;
   isRecycleView?: boolean;
   snippetId?: string;
-  fragmentId?: string;
+  fragmentFileName?: string;
 }
 
 export const PreviewCodeBlock: React.FC<PreviewCodeBlockProps> = ({
@@ -28,7 +28,7 @@ export const PreviewCodeBlock: React.FC<PreviewCodeBlockProps> = ({
   isPublicView,
   isRecycleView,
   snippetId,
-  fragmentId,
+  fragmentFileName,
 }) => {
   const { theme } = useTheme();
   const [effectiveTheme, setEffectiveTheme] = useState<"light" | "dark">(
@@ -157,11 +157,11 @@ export const PreviewCodeBlock: React.FC<PreviewCodeBlockProps> = ({
           {!isRecycleView &&
             isPublicView !== undefined &&
             snippetId !== undefined &&
-            fragmentId !== undefined && (
+            fragmentFileName !== undefined && (
               <RawButton
                 isPublicView={isPublicView}
                 snippetId={snippetId}
-                fragmentId={fragmentId}
+                fragmentFileName={fragmentFileName}
               />
             )}
         </div>

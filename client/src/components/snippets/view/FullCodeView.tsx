@@ -343,7 +343,7 @@ export const FullCodeView: React.FC<FullCodeViewProps> = ({
                           showLineNumbers={showLineNumbers}
                           isPublicView={isPublicView}
                           snippetId={snippet.id}
-                          fragmentId={fragment.id}
+                          fragmentFileName={fragment.file_name}
                         />
                       </div>
                     </div>
@@ -383,7 +383,7 @@ export const FullCodeView: React.FC<FullCodeViewProps> = ({
                     showLineNumbers={showLineNumbers}
                     isPublicView={isPublicView}
                     snippetId={snippet.id}
-                    fragmentId={fragment.id}
+                    fragmentFileName={fragment.file_name}
                   />
                 </div>
               ))}

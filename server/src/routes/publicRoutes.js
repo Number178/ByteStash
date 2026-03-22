@@ -74,14 +74,14 @@ router.get('/metadata', async (req, res) => {
 });
 
 // Raw public snippet endpoint for plain text access
-router.get('/:id/:fragmentId/raw', async (req, res) => {
+router.get('/:id/:fragmentFileName/raw', async (req, res) => {
   try {
-    const { id, fragmentId } = req.params;
+    const { id, fragmentFileName } = req.params;
     const snippet = await snippetService.findById(id);
     if (!snippet) {
       res.status(404).send('Snippet not found');
     } else {
-      const fragment = snippet.fragments.find(fragment => fragment.id === parseInt(fragmentId));
+      const fragment = snippet.fragments.find(fragment => fragment.file_name === fragmentFileName);
       if (!fragment) {
         res.status(404).send('Fragment not found');
       } else {

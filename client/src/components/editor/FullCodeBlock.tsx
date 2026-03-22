@@ -17,7 +17,7 @@ export interface FullCodeBlockProps {
   showLineNumbers?: boolean;
   isPublicView?: boolean;
   snippetId?: string;
-  fragmentId?: string;
+  fragmentFileName?: string;
 }
 
 export const FullCodeBlock: React.FC<FullCodeBlockProps> = ({
@@ -26,7 +26,7 @@ export const FullCodeBlock: React.FC<FullCodeBlockProps> = ({
   showLineNumbers = true,
   isPublicView,
   snippetId,
-  fragmentId,
+  fragmentFileName,
 }) => {
   const { theme } = useTheme();
   const [effectiveTheme, setEffectiveTheme] = useState<"light" | "dark">(
@@ -141,11 +141,11 @@ export const FullCodeBlock: React.FC<FullCodeBlockProps> = ({
           <ExportImageButton onClick={() => setIsExportModalOpen(true)} />
           {isPublicView !== undefined &&
             snippetId !== undefined &&
-            fragmentId !== undefined && (
+            fragmentFileName !== undefined && (
               <RawButton
                 isPublicView={isPublicView}
                 snippetId={snippetId}
-                fragmentId={fragmentId}
+                fragmentFileName={fragmentFileName}
               />
             )}
         </div>

@@ -367,7 +367,7 @@ export const SnippetCard: React.FC<SnippetCardProps> = ({
                 isPublicView={isPublicView}
                 isRecycleView={isRecycleView}
                 snippetId={snippet.id}
-                fragmentId={currentFragment.id}
+                fragmentFileName={currentFragment.file_name}
               />
             </div>
           )}

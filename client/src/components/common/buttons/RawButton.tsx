@@ -6,10 +6,10 @@ import { basePath } from '../../../utils/api/basePath';
 export interface RawButtonProps {
   isPublicView: boolean;
   snippetId: string;
-  fragmentId: string;
+  fragmentFileName: string;
 }
 
-const RawButton: React.FC<RawButtonProps> = ({ isPublicView, snippetId, fragmentId }) => {
+const RawButton: React.FC<RawButtonProps> = ({ isPublicView, snippetId, fragmentFileName }) => {
   const { t: translate } = useTranslation('components/common/buttons');
   const [isOpenRaw, setIsOpenRaw] = useState(false);
 
@@ -17,9 +17,9 @@ const RawButton: React.FC<RawButtonProps> = ({ isPublicView, snippetId, fragment
     e.stopPropagation();
     try {
       if (isPublicView) {
-        window.open(`${basePath}/api/public/snippets/${snippetId}/${fragmentId}/raw`, '_blank');
+        window.open(`${basePath}/api/public/snippets/${snippetId}/${encodeURIComponent(fragmentFileName)}/raw`, '_blank');
       } else {
-        window.open(`${basePath}/api/snippets/${snippetId}/${fragmentId}/raw`, '_blank');
+        window.open(`${basePath}/api/snippets/${snippetId}/${encodeURIComponent(fragmentFileName)}/raw`, '_blank');
       }
     } catch (err) {
       console.error('Failed to open raw: ', err);
